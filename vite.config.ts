@@ -1,51 +1,74 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 
+  import { defineConfig } from 'vite';
+  import react from '@vitejs/plugin-react-swc';
+  import path from 'path';
 
-/* 
-replace version specifiers with just the package name
-import { Slot } from "@radix-ui/react-slot@1.1.2";
-to
-import { Slot } from "@radix-ui/react-slot";
-*/
-const importRegex = /(['"])(.+?)@\d+\.[\d\.]+\s*\1\s*;?\s*(\r?\n)/g;
-
-function removeVersionSpecifiers() {
-  return {
-    name: 'remove-version-specifiers',
-    transform(code: string, id: string) {
-      if (id.includes('node_modules')) return null
-
-      const matches = Array.from(code.matchAll(importRegex));
-
-      if (matches.length > 0) {
-
-        let transformedCode = code;
-
-        for (let i = matches.length - 1; i >= 0; i--) {
-          const match = matches[i];
-          const matchIndex = match.index!;
-          const [matchStr, quote, packageName, newline] = match;
-          transformedCode =
-            transformedCode.slice(0, matchIndex) +
-            `${quote}${packageName}${quote};${newline}` +
-            transformedCode.slice(matchIndex + matchStr.length);
-        }
-
-        return {
-          code: transformedCode,
-          map: null
-        }
-      }
-
-      return null;
-    }
-  }
-}
-
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react(), tailwindcss(), removeVersionSpecifiers()],
-})
-
+  export default defineConfig({
+    plugins: [react()],
+    resolve: {
+      extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
+      alias: {
+        'vaul@1.1.2': 'vaul',
+        'sonner@2.0.3': 'sonner',
+        'recharts@2.15.2': 'recharts',
+        'react-resizable-panels@2.1.7': 'react-resizable-panels',
+        'react-hook-form@7.55.0': 'react-hook-form',
+        'react-day-picker@8.10.1': 'react-day-picker',
+        'next-themes@0.4.6': 'next-themes',
+        'lucide-react@0.487.0': 'lucide-react',
+        'input-otp@1.4.2': 'input-otp',
+        'figma:asset/f7797fdb3ea663fe5713c9244846f0ccc7e9b267.png': path.resolve(__dirname, './src/assets/f7797fdb3ea663fe5713c9244846f0ccc7e9b267.png'),
+        'figma:asset/e7210fddee657827c318f9187383fdf564c08e3f.png': path.resolve(__dirname, './src/assets/e7210fddee657827c318f9187383fdf564c08e3f.png'),
+        'figma:asset/e654dcd247d0b6bca931259a67b2c604ee0ad2aa.png': path.resolve(__dirname, './src/assets/e654dcd247d0b6bca931259a67b2c604ee0ad2aa.png'),
+        'figma:asset/caf22c6624cdfce91d85d85a56c79f8736c3d221.png': path.resolve(__dirname, './src/assets/caf22c6624cdfce91d85d85a56c79f8736c3d221.png'),
+        'figma:asset/bbf3cb046228cd4944c5a70eaaf77e4c846fc311.png': path.resolve(__dirname, './src/assets/bbf3cb046228cd4944c5a70eaaf77e4c846fc311.png'),
+        'figma:asset/afafad232564cd52e8f470084cbe6e3a2f692d90.png': path.resolve(__dirname, './src/assets/afafad232564cd52e8f470084cbe6e3a2f692d90.png'),
+        'figma:asset/ac87db3b62b60e6f679a297949b3130f64b8384b.png': path.resolve(__dirname, './src/assets/ac87db3b62b60e6f679a297949b3130f64b8384b.png'),
+        'figma:asset/a7d7becbfaac8671f61ce7e868f34db957f077b3.png': path.resolve(__dirname, './src/assets/a7d7becbfaac8671f61ce7e868f34db957f077b3.png'),
+        'figma:asset/a5dcde9b2a6d55e1ba9f7fb35207e7ea540cbe89.png': path.resolve(__dirname, './src/assets/a5dcde9b2a6d55e1ba9f7fb35207e7ea540cbe89.png'),
+        'figma:asset/9948d5089e04b0bae684a10345e9181d8241957c.png': path.resolve(__dirname, './src/assets/9948d5089e04b0bae684a10345e9181d8241957c.png'),
+        'figma:asset/8978d524513a0a3efb08e2670bc73450ac45137b.png': path.resolve(__dirname, './src/assets/8978d524513a0a3efb08e2670bc73450ac45137b.png'),
+        'figma:asset/740031435016cc2ff4c721aff2f73de9918ab347.png': path.resolve(__dirname, './src/assets/740031435016cc2ff4c721aff2f73de9918ab347.png'),
+        'figma:asset/43be00189321411be76f95a109160bd875f25f47.png': path.resolve(__dirname, './src/assets/43be00189321411be76f95a109160bd875f25f47.png'),
+        'figma:asset/193e56f8a0a5dc7b391435431609fbcea84b5176.png': path.resolve(__dirname, './src/assets/193e56f8a0a5dc7b391435431609fbcea84b5176.png'),
+        'embla-carousel-react@8.6.0': 'embla-carousel-react',
+        'cmdk@1.1.1': 'cmdk',
+        'class-variance-authority@0.7.1': 'class-variance-authority',
+        '@radix-ui/react-tooltip@1.1.8': '@radix-ui/react-tooltip',
+        '@radix-ui/react-toggle@1.1.2': '@radix-ui/react-toggle',
+        '@radix-ui/react-toggle-group@1.1.2': '@radix-ui/react-toggle-group',
+        '@radix-ui/react-tabs@1.1.3': '@radix-ui/react-tabs',
+        '@radix-ui/react-switch@1.1.3': '@radix-ui/react-switch',
+        '@radix-ui/react-slot@1.1.2': '@radix-ui/react-slot',
+        '@radix-ui/react-slider@1.2.3': '@radix-ui/react-slider',
+        '@radix-ui/react-separator@1.1.2': '@radix-ui/react-separator',
+        '@radix-ui/react-select@2.1.6': '@radix-ui/react-select',
+        '@radix-ui/react-scroll-area@1.2.3': '@radix-ui/react-scroll-area',
+        '@radix-ui/react-radio-group@1.2.3': '@radix-ui/react-radio-group',
+        '@radix-ui/react-progress@1.1.2': '@radix-ui/react-progress',
+        '@radix-ui/react-popover@1.1.6': '@radix-ui/react-popover',
+        '@radix-ui/react-navigation-menu@1.2.5': '@radix-ui/react-navigation-menu',
+        '@radix-ui/react-menubar@1.1.6': '@radix-ui/react-menubar',
+        '@radix-ui/react-label@2.1.2': '@radix-ui/react-label',
+        '@radix-ui/react-hover-card@1.1.6': '@radix-ui/react-hover-card',
+        '@radix-ui/react-dropdown-menu@2.1.6': '@radix-ui/react-dropdown-menu',
+        '@radix-ui/react-dialog@1.1.6': '@radix-ui/react-dialog',
+        '@radix-ui/react-context-menu@2.2.6': '@radix-ui/react-context-menu',
+        '@radix-ui/react-collapsible@1.1.3': '@radix-ui/react-collapsible',
+        '@radix-ui/react-checkbox@1.1.4': '@radix-ui/react-checkbox',
+        '@radix-ui/react-avatar@1.1.3': '@radix-ui/react-avatar',
+        '@radix-ui/react-aspect-ratio@1.1.2': '@radix-ui/react-aspect-ratio',
+        '@radix-ui/react-alert-dialog@1.1.6': '@radix-ui/react-alert-dialog',
+        '@radix-ui/react-accordion@1.2.3': '@radix-ui/react-accordion',
+        '@': path.resolve(__dirname, './src'),
+      },
+    },
+    build: {
+      target: 'esnext',
+      outDir: 'build',
+    },
+    server: {
+      port: 3000,
+      open: true,
+    },
+  });
